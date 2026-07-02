@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BentoBio — Bento-Grid Portfolio Generatori</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  *{font-family:'Inter', sans-serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  body{background:#09090b;}
+
+  ::-webkit-scrollbar{width:8px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:#3f3f46; border-radius:8px;}
+
+  .glow-purple{transition:box-shadow .3s ease, transform .3s ease;}
+  .glow-purple:hover{box-shadow:0 0 60px -12px rgba(168,85,247,.45), 0 0 0 1px rgba(168,85,247,.1);}
+  .glow-blue{transition:box-shadow .3s ease, transform .3s ease;}
+  .glow-blue:hover{box-shadow:0 0 60px -12px rgba(96,165,250,.45), 0 0 0 1px rgba(96,165,250,.1);}
+  .glow-green{transition:box-shadow .3s ease, transform .3s ease;}
+  .glow-green:hover{box-shadow:0 0 60px -12px rgba(74,222,128,.4), 0 0 0 1px rgba(74,222,128,.1);}
+
+  @keyframes pulseDot{0%,100%{opacity:1; box-shadow:0 0 0 0 rgba(74,222,128,.6);} 50%{opacity:.6; box-shadow:0 0 0 6px rgba(74,222,128,0);}}
+  .pulse-dot{animation:pulseDot 2s ease-in-out infinite;}
+
+  @keyframes floatIn{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);}}
+  .float-in{animation:floatIn .5s ease both;}
+
+  .skill-pill{transition:all .2s ease;}
+  .skill-pill:hover{transform:translateY(-2px);}
+
+  input::placeholder, textarea::placeholder{color:#52525b;}
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse-dot{animation:none;}
+    .float-in{animation:none;}
+    .glow-purple, .glow-blue, .glow-green{transition:none;}
+  }
+</style>
+</head>
+<body class="min-h-screen text-zinc-100 relative overflow-x-hidden">
+
+  <!-- Fon nurlari -->
+  <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-purple-700/20 rounded-full blur-[130px] pointer-events-none"></div>
+  <div class="fixed bottom-[-15%] right-[-10%] w-[600px] h-[600px] bg-blue-700/15 rounded-full blur-[150px] pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-10">
+
+    <!-- Sarlavha -->
+    <header class="mb-10 text-center">
+      <div class="inline-flex items-center gap-2 mono text-xs text-purple-300 bg-purple-500/10 border border-purple-500/20 px-3 py-1.5 rounded-full mb-4">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        Bento-Grid Portfolio Generatori
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Bento<span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-blue-400">Bio</span></h1>
+      <p class="text-zinc-400 mt-2 max-w-xl mx-auto text-sm sm:text-base">Ma'lumotlaringizni kiriting — o'ng tarafda profilingiz jonli (real-time) tarzda yangilanadi.</p>
+    </header>
+
+    <div class="grid lg:grid-cols-[380px_1fr] gap-6 items-start">
+
+      <!-- ============ CHAP: BOSHQARUV PANELI ============ -->
+      <div class="bg-white/[0.03] backdrop-blur-md border border-white/10 rounded-3xl p-6 sm:p-7 lg:sticky lg:top-6">
+        <h2 class="text-sm font-semibold text-zinc-300 mb-5 flex items-center gap-2 mono">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-purple-400"></i>
+          BOSHQARUV PANELI
+        </h2>
+
+        <div class="space-y-5">
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block">Profil rasmi</label>
+            <div class="flex items-center gap-3">
+              <div id="avatarPreviewSmall" class="w-11 h-11 rounded-xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-xs font-bold shrink-0 overflow-hidden">DA</div>
+              <label class="flex-1 cursor-pointer">
+                <span class="flex items-center justify-center gap-2 text-xs text-zinc-300 bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 hover:border-purple-400/50 hover:text-purple-300 transition">
+                  <i data-lucide="upload" class="w-4 h-4"></i> Rasm yuklash
+                </span>
+                <input id="inpAvatarFile" type="file" accept="image/*" class="hidden">
+              </label>
+              <button id="btnAvatarClear" type="button" title="Rasmni o'chirish" class="text-zinc-500 hover:text-red-300 transition p-2">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block">Ism va familiya</label>
+            <input id="inpName" type="text" maxlength="40" value="Dilshod Axmadqulov"
+              class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition">
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block">Kasb / Yo'nalish</label>
+            <input id="inpRole" type="text" maxlength="40" value="Frontend Developer"
+              class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition">
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block">O'zi haqida (qisqa bio)</label>
+            <textarea id="inpBio" rows="3" maxlength="140"
+              class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition resize-none">React va Tailwind CSS bilan zamonaviy, tez va chiroyli interfeyslar quraman.</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4">
+            <div>
+              <label class="text-xs text-zinc-400 mb-1.5 block flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.2.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg> GitHub havolasi</label>
+              <input id="inpGithub" type="text" value="https://github.com/Dark2410-1" placeholder="https://github.com/username"
+                class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-400 mb-1.5 block flex items-center gap-1.5"><svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg> LinkedIn havolasi</label>
+              <input id="inpLinkedin" type="text" value="https://www.linkedin.com/in/dilshod-axmadqulov-953a2441a/" placeholder="https://linkedin.com/in/username"
+                class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block">Ko'nikmalar (Enter bosib qo'shing)</label>
+            <input id="inpSkillInput" type="text" placeholder="masalan: React, yozib Enter bosing"
+              class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition mb-2.5">
+            <div id="skillTagsPanel" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div>
+            <label class="text-xs text-zinc-400 mb-1.5 block flex items-center gap-1.5"><i data-lucide="music-2" class="w-3.5 h-3.5"></i> Hozir Spotify'da eshitilmoqda</label>
+            <input id="inpSpotify" type="text" maxlength="60" value="Lo-fi beats — Code & Chill"
+              class="w-full bg-zinc-900/70 border border-white/10 rounded-xl px-4 py-2.5 text-sm outline-none focus:border-purple-400/60 focus:ring-2 focus:ring-purple-400/20 transition">
+          </div>
+        </div>
+
+        <p class="mono text-[11px] text-zinc-500 mt-6 flex items-center gap-1.5">
+          <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i>
+          O'ngdagi bento bloklarni sichqoncha bilan sinab ko'ring
+        </p>
+      </div>
+
+      <!-- ============ O'NG: JONLI BENTO GRID ============ -->
+      <div id="bentoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-4 auto-rows-[minmax(140px,auto)]">
+
+        <!-- 1-blok: Profil (katta 2x2) -->
+        <div class="glow-purple sm:col-span-2 lg:col-span-2 lg:row-span-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-7 flex flex-col justify-between hover:scale-[1.02] transition-all duration-300 cursor-default min-h-[280px]">
+          <div class="flex items-start justify-between">
+            <div id="avatar" class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-xl font-bold shadow-lg shadow-purple-500/20 overflow-hidden shrink-0">DA</div>
+            <i data-lucide="badge-check" class="w-6 h-6 text-purple-400"></i>
+          </div>
+          <div class="mt-6">
+            <h3 id="previewName" class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Dilshod Axmadqulov</h3>
+            <p id="previewRole" class="mono text-sm text-purple-300 mt-1">Frontend Developer</p>
+            <p id="previewBio" class="text-zinc-400 text-sm mt-3 leading-relaxed">React va Tailwind CSS bilan zamonaviy, tez va chiroyli interfeyslar quraman.</p>
+          </div>
+        </div>
+
+        <!-- 2-blok: Ijtimoiy tarmoqlar (kichik 1x1) -->
+        <div class="glow-blue bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 flex flex-col justify-center gap-3 hover:scale-[1.02] transition-all duration-300">
+          <p class="mono text-[11px] text-zinc-500 uppercase tracking-wider mb-1">Aloqa</p>
+          <a id="linkGithub" href="https://github.com/Dark2410-1" target="_blank" rel="noopener"
+             class="group flex items-center gap-3 bg-zinc-900/60 border border-white/10 rounded-xl px-3.5 py-3 hover:border-purple-400/60 hover:bg-purple-500/10 transition">
+            <span class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center group-hover:bg-purple-500/20 transition shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4.5 h-4.5 text-zinc-300 group-hover:text-purple-300 transition" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.75 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.58.23 2.75.11 3.04.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.2.66.79.55A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            </span>
+            <span class="text-xs text-zinc-300 group-hover:text-white transition">GitHub</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-600 group-hover:text-purple-300 transition ml-auto"></i>
+          </a>
+          <a id="linkLinkedin" href="https://www.linkedin.com/in/dilshod-axmadqulov-953a2441a/" target="_blank" rel="noopener"
+             class="group flex items-center gap-3 bg-zinc-900/60 border border-white/10 rounded-xl px-3.5 py-3 hover:border-blue-400/60 hover:bg-blue-500/10 transition">
+            <span class="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center group-hover:bg-blue-500/20 transition shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4.5 h-4.5 text-zinc-300 group-hover:text-blue-300 transition" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            </span>
+            <span class="text-xs text-zinc-300 group-hover:text-white transition">LinkedIn</span>
+            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-zinc-600 group-hover:text-blue-300 transition ml-auto"></i>
+          </a>
+        </div>
+
+        <!-- 4-blok: Status (kichik 1x1) -->
+        <a id="statusCard" href="#" target="_blank" rel="noopener"
+           class="glow-green bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 flex flex-col justify-center hover:scale-[1.02] transition-all duration-300 cursor-pointer">
+          <p class="mono text-[11px] text-zinc-500 uppercase tracking-wider mb-2">Hozir band</p>
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-2 h-2 rounded-full bg-green-400 pulse-dot"></span>
+            <span class="text-xs text-green-300 font-medium">Spotify'da tinglanmoqda</span>
+          </div>
+          <div class="flex items-center gap-2 mt-3">
+            <i data-lucide="music-2" class="w-4 h-4 text-zinc-400 shrink-0"></i>
+            <p id="previewSpotify" class="text-xs text-zinc-300 leading-snug truncate">Lo-fi beats — Code & Chill</p>
+          </div>
+          <p class="mono text-[10px] text-zinc-600 mt-3 flex items-center gap-1">
+            <i data-lucide="external-link" class="w-3 h-3"></i> Spotify'da ochish
+          </p>
+        </a>
+
+        <!-- 3-blok: Ko'nikmalar (uzun 2x1) -->
+        <div class="glow-purple sm:col-span-2 lg:col-span-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6 hover:scale-[1.02] transition-all duration-300">
+          <p class="mono text-[11px] text-zinc-500 uppercase tracking-wider mb-3">Texnologiyalar</p>
+          <div id="skillTagsPreview" class="flex flex-wrap gap-2"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <footer class="text-center mt-10 mono text-[11px] text-zinc-600">
+      BentoBio — bento-grid uslubidagi portfolio generatori. Tayyor bo'lgach, kodni yuklab GitHub'ga joylang.
+    </footer>
+  </div>
+
+<script>
+  lucide.createIcons();
+
+  const el = {
+    name: document.getElementById('inpName'),
+    role: document.getElementById('inpRole'),
+    bio: document.getElementById('inpBio'),
+    github: document.getElementById('inpGithub'),
+    linkedin: document.getElementById('inpLinkedin'),
+    skillInput: document.getElementById('inpSkillInput'),
+    spotify: document.getElementById('inpSpotify'),
+    avatarFile: document.getElementById('inpAvatarFile'),
+    avatarClear: document.getElementById('btnAvatarClear'),
+  };
+
+  const preview = {
+    name: document.getElementById('previewName'),
+    role: document.getElementById('previewRole'),
+    bio: document.getElementById('previewBio'),
+    avatar: document.getElementById('avatar'),
+    avatarSmall: document.getElementById('avatarPreviewSmall'),
+    github: document.getElementById('linkGithub'),
+    linkedin: document.getElementById('linkLinkedin'),
+    spotify: document.getElementById('previewSpotify'),
+    statusCard: document.getElementById('statusCard'),
+    skillPanel: document.getElementById('skillTagsPanel'),
+    skillPreview: document.getElementById('skillTagsPreview'),
+  };
+
+  let skills = ['React', 'Tailwind CSS', 'JavaScript', 'Git'];
+  let avatarDataUrl = null;
+  const pillColors = [
+    'bg-purple-500/10 text-purple-300 border-purple-500/30',
+    'bg-blue-500/10 text-blue-300 border-blue-500/30',
+    'bg-emerald-500/10 text-emerald-300 border-emerald-500/30',
+    'bg-amber-500/10 text-amber-300 border-amber-500/30',
+    'bg-pink-500/10 text-pink-300 border-pink-500/30',
+  ];
+
+  function safeText(v, fallback){
+    const t = (v || '').trim();
+    return t.length ? t : fallback;
+  }
+
+  function safeUrl(v, fallback){
+    let t = (v || '').trim();
+    if(!t) return fallback;
+    if(!/^https?:\/\//i.test(t)) t = 'https://' + t;
+    return t;
+  }
+
+  function getInitials(fullName){
+    const parts = fullName.trim().split(/\s+/).filter(Boolean);
+    if(parts.length === 0) return '??';
+    if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  function renderSkills(){
+    preview.skillPanel.innerHTML = '';
+    preview.skillPreview.innerHTML = '';
+
+    if(skills.length === 0){
+      preview.skillPreview.innerHTML = '<p class="text-xs text-zinc-500 mono">Ko\'nikma qo\'shing — chapdagi maydonga yozib Enter bosing</p>';
+      return;
+    }
+
+    skills.forEach((skill, i) => {
+      const color = pillColors[i % pillColors.length];
+
+      // boshqaruv panelidagi tag (o'chirish tugmasi bilan)
+      const panelTag = document.createElement('span');
+      panelTag.className = `skill-pill inline-flex items-center gap-1.5 text-[11px] mono px-2.5 py-1 rounded-full border ${color}`;
+      panelTag.innerHTML = `${skill} <button aria-label="O'chirish" class="hover:text-red-300 transition ml-0.5">✕</button>`;
+      panelTag.querySelector('button').addEventListener('click', () => {
+        skills.splice(i, 1);
+        renderSkills();
+      });
+      preview.skillPanel.appendChild(panelTag);
+
+      // bento blokdagi tag
+      const previewTag = document.createElement('span');
+      previewTag.className = `skill-pill float-in text-xs mono px-3.5 py-1.5 rounded-full border ${color}`;
+      previewTag.textContent = skill;
+      preview.skillPreview.appendChild(previewTag);
+    });
+  }
+
+  function renderAvatar(name){
+    const initials = getInitials(name);
+    if(avatarDataUrl){
+      preview.avatar.innerHTML = `<img src="${avatarDataUrl}" alt="Profil rasmi" class="w-full h-full object-cover">`;
+      preview.avatarSmall.innerHTML = `<img src="${avatarDataUrl}" alt="Profil rasmi" class="w-full h-full object-cover">`;
+    } else {
+      preview.avatar.textContent = initials;
+      preview.avatarSmall.textContent = initials;
+    }
+  }
+
+  function updatePreview(){
+    const name = safeText(el.name.value, 'Sizning ismingiz');
+    preview.name.textContent = name;
+    renderAvatar(name);
+    preview.role.textContent = safeText(el.role.value, 'Kasbingiz');
+    preview.bio.textContent = safeText(el.bio.value, 'O\'zingiz haqingizda qisqacha yozing.');
+
+    const song = safeText(el.spotify.value, 'Hozircha hech narsa tinglanmayapti');
+    preview.spotify.textContent = song;
+    preview.statusCard.href = 'https://open.spotify.com/search/' + encodeURIComponent(song);
+
+    preview.github.href = safeUrl(el.github.value, '#');
+    preview.linkedin.href = safeUrl(el.linkedin.value, '#');
+  }
+
+  [el.name, el.role, el.bio, el.github, el.linkedin, el.spotify].forEach(input => {
+    input.addEventListener('input', updatePreview);
+  });
+
+  el.avatarFile.addEventListener('change', () => {
+    const file = el.avatarFile.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      avatarDataUrl = e.target.result;
+      renderAvatar(el.name.value);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  el.avatarClear.addEventListener('click', () => {
+    avatarDataUrl = null;
+    el.avatarFile.value = '';
+    renderAvatar(el.name.value);
+  });
+
+  el.skillInput.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      const val = el.skillInput.value.trim();
+      if(val && !skills.includes(val) && skills.length < 12){
+        skills.push(val);
+        el.skillInput.value = '';
+        renderSkills();
+      }
+    }
+  });
+
+  updatePreview();
+  renderSkills();
+</script>
+
+</body>
+</html>
